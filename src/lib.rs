@@ -141,6 +141,7 @@
 //! | `stream`        | Enable CPAL input and output stream nodes. | No      |
 //! | `dev`           | Enable helpful features for development.   | No      |
 //! | `entity_names`  | Add [`Name`]s to node and sample entities. | No      |
+//! | `gizmos`        | Enable spatial audio debug gizmos.         | No      |
 //!
 //! [`RandomPitch`]: crate::prelude::RandomPitch
 //! [`Name`]: bevy_ecs::prelude::Name
@@ -352,6 +353,8 @@ pub mod configuration;
 pub mod context;
 pub mod edge;
 pub mod error;
+#[cfg(feature = "gizmos")]
+pub mod gizmo;
 pub mod node;
 pub mod nodes;
 pub mod pool;
@@ -372,9 +375,9 @@ pub mod prelude {
         AudioGraphInput, AudioGraphOutput, ChannelMapping, Connect, Disconnect, EdgeTarget,
     };
     pub use crate::node::{
-        FirewheelNode, RegisterNode,
         events::{AudioEvents, VolumeFade},
         label::{MainBus, NodeLabel},
+        FirewheelNode, RegisterNode,
     };
     #[cfg(feature = "loudness")]
     pub use crate::nodes::loudness::{LoudnessConfig, LoudnessNode, LoudnessState};
@@ -386,10 +389,10 @@ pub mod prelude {
         send::{SendConfig, SendNode},
     };
     pub use crate::pool::{
-        DefaultPoolSize, PlaybackCompletion, PoolCommands, PoolDespawn, PoolSize, SamplerPool,
         dynamic::DynamicBus,
         label::{DefaultPool, PoolLabel},
         sample_effects::{EffectOf, EffectsQuery, SampleEffects},
+        DefaultPoolSize, PlaybackCompletion, PoolCommands, PoolDespawn, PoolSize, SamplerPool,
     };
     pub use crate::sample::{
         AudioSample, OnComplete, PlaybackSettings, SamplePlayer, SamplePriority,
@@ -402,8 +405,12 @@ pub mod prelude {
     pub use crate::utils::perceptual_volume::PerceptualVolume;
     pub use crate::{SeedlingPlugin, SeedlingSystems};
 
+    #[cfg(feature = "gizmos")]
+    pub use crate::gizmo::{ShowSpatialGizmo, SpatialGizmoColor, SpatialGizmoConfigGroup};
+    #[cfg(feature = "gizmos")]
+    pub use bevy_gizmos::config::GizmoConfigStore;
+
     pub use firewheel::{
-        FirewheelConfig, Volume,
         channel_config::{ChannelCount, NonZeroChannelCount},
         clock::{
             DurationMusical, DurationSamples, DurationSeconds, InstantMusical, InstantSamples,
@@ -412,13 +419,14 @@ pub mod prelude {
         cpal::CpalBackend,
         diff::{Memo, Notify},
         nodes::{
-            StereoToMonoNode,
             freeverb::FreeverbNode,
             sampler::{PlayFrom, PlaybackSpeedQuality, RepeatMode, SamplerConfig, SamplerNode},
             spatial_basic::SpatialBasicNode,
             volume::{VolumeNode, VolumeNodeConfig},
             volume_pan::VolumePanNode,
+            StereoToMonoNode,
         },
+        FirewheelConfig, Volume,
     };
 
     #[cfg(feature = "stream")]
@@ -623,6 +631,9 @@ where
 
         #[cfg(feature = "hrtf")]
         app.register_node::<HrtfNode>();
+
+        #[cfg(feature = "gizmos")]
+        app.add_plugins(gizmo::SpatialGizmoPlugin);
 
         #[cfg(feature = "reflect")]
         app.register_type::<SamplerPool<MusicPool>>()
