@@ -285,10 +285,12 @@ impl<T: PoolLabel + Component + Clone> SamplerPool<T> {
 struct PoolMarker;
 
 #[derive(Debug, Component)]
+#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 #[relationship(relationship_target = PoolSamplers)]
 struct PoolSamplerOf(pub Entity);
 
 #[derive(Debug, Component)]
+#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 #[relationship_target(relationship = PoolSamplerOf, linked_spawn)]
 struct PoolSamplers(Vec<Entity>);
 
@@ -297,6 +299,7 @@ struct PoolSamplers(Vec<Entity>);
 /// This resides in the [`SamplerNode`] entity, pointing to the
 /// [`SamplePlayer`] entity it has been allocated for.
 #[derive(Debug, Component)]
+#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 #[relationship(relationship_target = Sampler)]
 #[component(on_remove = Self::on_remove_hook)]
 #[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]

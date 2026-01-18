@@ -43,7 +43,7 @@ use super::{DiffTimestamp, events::AudioEvents};
 /// ```
 #[derive(Debug, Component)]
 #[relationship(relationship_target = Followers)]
-#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]
+#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 pub struct FollowerOf(pub Entity);
 
 /// The relationship target for [`FollowerOf`].

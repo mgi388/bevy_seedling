@@ -10,6 +10,7 @@ use bevy_ecs::{
 ///
 /// This targets the [`SampleEffects`] component.
 #[derive(Debug, Component)]
+#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 #[relationship(relationship_target = SampleEffects)]
 #[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]
 pub struct EffectOf(pub Entity);
