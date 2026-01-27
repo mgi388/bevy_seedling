@@ -299,7 +299,6 @@ struct PoolSamplers(Vec<Entity>);
 /// This resides in the [`SamplerNode`] entity, pointing to the
 /// [`SamplePlayer`] entity it has been allocated for.
 #[derive(Debug, Component)]
-#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect), reflect(Component))]
 #[relationship(relationship_target = Sampler)]
 #[component(on_remove = Self::on_remove_hook)]
 #[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]
@@ -323,7 +322,6 @@ impl SamplerOf {
 /// the number of frames in a processing block, and frequency at which
 /// this data is checked, you may notice jitter in the playhead.
 #[derive(Component)]
-#[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]
 #[relationship_target(relationship = SamplerOf)]
 #[component(on_insert = Self::on_insert_hook)]
 #[cfg_attr(feature = "reflect", derive(bevy_reflect::Reflect))]
