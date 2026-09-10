@@ -53,6 +53,7 @@ use bevy_ecs::{
 use bevy_gizmos::{
     AppGizmoBuilder,
     config::{GizmoConfigGroup, GizmoConfigStore},
+    GizmoPlugin,
     gizmos::Gizmos,
 };
 use bevy_math::prelude::*;
@@ -67,6 +68,10 @@ pub struct SpatialGizmoPlugin;
 
 impl Plugin for SpatialGizmoPlugin {
     fn build(&self, app: &mut bevy_app::App) {
+        if !app.is_plugin_added::<GizmoPlugin>() {
+            app.add_plugins(GizmoPlugin);
+        }
+
         app.init_gizmo_group::<SpatialGizmoConfigGroup>()
             .add_systems(
                 PostUpdate,
